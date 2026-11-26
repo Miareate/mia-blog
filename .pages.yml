@@ -1,0 +1,39 @@
+media:
+  input: media
+  output: https://raw.githubusercontent.com/Miareate/mia-blog/main/media
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    view:
+      fields: [ title, published, date ]
+      primary: title
+      sort: [ date ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description (shown on blog cards)
+        type: text
+      - name: tag
+        label: Category
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: cover
+        label: Cover image (optional)
+        type: image
+      - name: published
+        label: Published (tick to show on the website)
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text
